@@ -1,0 +1,70 @@
+:root {
+  --brand: #2d5f8b;
+  --brand-2: #3f8fb8;
+  --ink: #1f2d3d;
+  --text: #303133;
+  --muted: #8492a6;
+  --line: #e4e9ef;
+  --panel: #ffffff;
+  --bg: #f4f7fa;
+  --shadow-sm: 0 1px 2px rgba(23, 43, 64, 0.04);
+  --shadow-md: 0 8px 22px rgba(23, 43, 64, 0.07);
+
+  /* 将 Element Plus 主色统一为品牌蓝，避免按钮/链接与导航色割裂 */
+  --el-color-primary: #2d5f8b;
+  --el-color-primary-light-3: #5b83a8;
+  --el-color-primary-light-5: #88a6bf;
+  --el-color-primary-light-7: #b4c8d7;
+  --el-color-primary-light-8: #cbd9e4;
+  --el-color-primary-light-9: #eaf1f6;
+  --el-color-primary-dark-2: #244c6f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 420px at 8% -12%, #e8f1f9 0%, rgba(232, 241, 249, 0) 62%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.page-card {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+.page-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--line);
+}
+
+.text-muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: Consolas, Monaco, monospace;
+}
+
+/* 统一表单单选、标签在小屏下的换行表现 */
+@media (max-width: 720px) {
+  .el-dialog {
+    width: 92vw !important;
+  }
+}
