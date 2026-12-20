@@ -1,0 +1,34 @@
+# Java
+backend/target/
+*.class
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+ai-service/.venv/
+__pycache__/
+*.pyc
+
+# Milvus / 数据卷
+deploy/volumes/
+
+# 独立仓库（号源预约系统单独管理）
+/reservation/
+
+# 个人材料（简历含联系方式，不公开）
+docs/陈浚-JAVA后端开发-修改版.docx
+
+# 本地工具产物与日志
+*.log
+.screenshots/
+.trae-html-share-packages/
+.trae/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
+*.iml
