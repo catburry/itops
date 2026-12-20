@@ -1,0 +1,86 @@
+server:
+  port: 8080
+  # 暴露 Tomcat 线程池指标，便于观察 AI 异步化后请求线程是否被释放
+  tomcat:
+    mbeanregistry:
+      enabled: true
+
+spring:
+  application:
+    name: itops-backend
+  # 本地开发默认值，生产环境请使用 prod profile 并通过环境变量注入真实凭据
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:itops_agent}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  # 数据库结构由 Flyway 版本化管理；已有库以版本 1 作为基线，不会重复建表
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  # AI 接口改为异步返回，这里设置容器级上限，防止回调迟迟不来导致请求悬挂
+  mvc:
+    async:
+      request-timeout: 35000
+  # Redis 用于 AI 接口限流与工单幂等结果缓存，不可用时自动降级
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 1000ms
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 86400
+  is-concurrent: false
+  is-share: false
+  token-style: simple
+  is-log: false
+  jwt-secret-key: ${JWT_SECRET:itops-agent-dev-secret-please-change-in-prod}
+
+# Python AI 服务：读取超时需覆盖本地大模型推理时间
+ai:
+  base-url: http://127.0.0.1:8000
+  connect-timeout-ms: 2000
+  read-timeout-ms: 30000
+  failure-threshold: 3
+  open-ms: 30000
+  # 单用户每分钟允许的 AI 对话次数
+  rate-limit:
+    per-minute: 10
+
+logging:
+  level:
+    com.itops: debug
+
+# 监控端点走独立端口并只监听本机，避免和业务接口共用鉴权与暴露面
+management:
+  server:
+    port: 8081
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: itops-backend
