@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+python-dotenv==1.0.1
+langchain-openai==0.3.35
+langchain-text-splitters==0.3.8
+pymilvus==3.0.3
