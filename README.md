@@ -20,6 +20,14 @@ Spring Boot（backend，8080；管理端口 8081）
         └─ Milvus 19530    collection: itops_kb
 ```
 
+## 界面
+
+| 运维概览 | 工单列表 |
+| :---: | :---: |
+| ![运维概览：工单量、状态分布、7 天新增、分类与优先级分布、AI 与知识库状态](docs/screenshots/01-dashboard.jpg) | ![工单列表：按状态与分类筛选](docs/screenshots/02-ticket-list.jpg) |
+| **工单详情** | **AI 运维助手** |
+| ![工单详情：状态流转、分配处理人、沟通记录](docs/screenshots/03-ticket-detail.jpg) | ![AI 助手：意图识别后检索知识库，引用 1 条来源并展示执行轨迹](docs/screenshots/04-ai-assistant.jpg) |
+
 ## 目录
 
 | 目录 | 内容 |
@@ -74,6 +82,17 @@ cd frontend && npm install && npm run dev  # http://127.0.0.1:5173
 | `JAVA_BASE_URL` | 同上 | `http://127.0.0.1:8080`，不可达时 AI 服务降级为内存工单仓库 |
 
 生产环境配置见 `backend/src/main/resources/application-prod.yml`，其中密码与 JWT 密钥不设默认值，缺失即启动失败。
+
+## 实测
+
+本机 Windows 环境（MySQL 8 + Memurai + Ollama `qwen2.5:3b` + Milvus 2.5.4 容器）：
+
+| 场景 | 结果 |
+| --- | --- |
+| AI 问答「连不上公司WiFi怎么办」 | 意图 `KNOWLEDGE_QA`、置信度 1.0、`kb_mode=milvus`、命中 1 条引用，端到端 11.3 秒 |
+| 知识库状态 | 8 篇文档 / 8 个分块，`/api/ai/status` 返回 `kb.mode=milvus` |
+| 演示数据 | 3 个账号（admin / agent / employee，密码均 `123456`）、11 条工单 |
+| 后端流水线 | GitHub Actions `mvn test` 通过，28 秒 |
 
 ## 文档
 
