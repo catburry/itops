@@ -1,5 +1,11 @@
 # ITOps 工单智能 Agent
 
+[![backend-ci](https://github.com/catburry/itops/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/catburry/itops/actions/workflows/backend-ci.yml)
+[![Java](https://img.shields.io/badge/Java-21-007396)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-6DB33F)](https://spring.io/projects/spring-boot)
+[![Vue](https://img.shields.io/badge/Vue-3-42B883)](https://vuejs.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)](https://fastapi.tiangolo.com/)
+
 IT 运维工单系统。Java 后端负责工单、用户与权限，Python 服务接本地大模型做意图识别、信息抽取与知识库问答，Vue 3 前端提供操作界面。
 
 ```
